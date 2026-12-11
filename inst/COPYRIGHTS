@@ -1,0 +1,31 @@
+RcppCGAL
+========
+
+The R code of RcppCGAL is Copyright (C) Eric Dunipace and contributors,
+licensed under GPL-3.
+
+CGAL
+----
+
+The CGAL header files installed into include/CGAL are Copyright (C) The CGAL
+Project and its contributors (see inst/AUTHORS), licensed under GPL-3 or
+LGPL-3 as marked in each file.
+
+Bundled Boost headers (include/boost)
+-------------------------------------
+
+CGAL includes two header-only Boost libraries that the BH package does not
+ship. They are bundled unmodified from Boost 1.90.0:
+
+  include/boost/callable_traits.hpp, include/boost/callable_traits/
+    Boost.CallableTraits, Copyright (C) 2015-2021 Barrett Adair
+    (portions Copyright (C) 2001 Peter Dimov and Multi Media Ltd.)
+    https://github.com/boostorg/callable_traits
+
+  include/boost/stl_interfaces/
+    Boost.STLInterfaces, Copyright (C) 2019-2022 T. Zachary Laine
+    https://github.com/boostorg/stl_interfaces
+
+Both are distributed under the Boost Software License, Version 1.0, whose
+text is in include/boost/LICENSE_1_0.txt. The Boost Software License is
+compatible with GPL-3.

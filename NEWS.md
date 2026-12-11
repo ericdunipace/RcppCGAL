@@ -1,5 +1,8 @@
 # Package RcppCGAL
 
+## Changes in 6.2.1.2
+* Bundled Boost's `callable_traits` and `stl_interfaces` headers (1.90.0) since `BH` doesn't ship them, fixing downstream build failures when no system Boost is installed (e.g., on CRAN's musl check machine).
+
 ## Changes in 6.2.1.1
 * Updated stale vignette html files.
 * Added `lifecycle` to imports to allow deprecation badges and messages
