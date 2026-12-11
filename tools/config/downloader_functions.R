@@ -24,9 +24,9 @@ cgal_predownloader <- function(cgal_path, pkg_path, DL) {
     # create desitination folder
     dir.create(dest_folder, recursive = TRUE)
   } else if (overwrite) {
-    # delete old files if overwriting
-    unlink(dest_folder, recursive = TRUE)
-    dir.create(dest_folder)
+    # delete old CGAL headers if overwriting. Only the CGAL folder: the rest of
+    # inst/include (RcppCGAL/compat.h, bundled boost headers) ships with the package.
+    unlink(file.path(dest_folder, "CGAL"), recursive = TRUE)
   }
 
   if (cgal_path_isdir) {
@@ -38,8 +38,8 @@ cgal_predownloader <- function(cgal_path, pkg_path, DL) {
     }
     file.copy(from = cgal_path, to = dest_folder, recursive = TRUE)
 
-    # check if need to rename
-    cgal_copy <- list.files(dest_folder)
+    # file.copy() keeps the source folder's name; rename it to CGAL if needed
+    cgal_copy <- basename(normalizePath(cgal_path))
     if (cgal_copy != "CGAL") {
       cur_file <- file.path(dest_folder, cgal_copy)
       final_file <- file.path(dest_folder, "CGAL")
@@ -161,10 +161,13 @@ untar_tarball <- function(temp_file, dest_folder, own = FALSE) {
     stop("Error! Can't find the tar file!")
   }
 
-  # tmp_dir_ <- file.path(tempdir(), "uz_tmp_90")
-  # dir.create(tmp_dir_)
-  tmp_dir_ <- file.path("uz_tmp90") # can add "~" for root file.path("~","uz_tmp90")
+  # Extract into a uniquely named folder inside dest_folder: unique so that a
+  # leftover from an earlier failed run can't break this one, and on the same
+  # filesystem as target_file so that file.rename() can move it (tempdir() may
+  # be on a different volume). Always removed, even if extraction fails.
+  tmp_dir_ <- tempfile(pattern = "uz_tmp", tmpdir = dest_folder)
   dir.create(tmp_dir_)
+  on.exit(unlink(tmp_dir_, recursive = TRUE), add = TRUE)
 
   # using system TAR causes windwos server builds to hang
   whichtar <- if (.Platform$OS.type == "windows") {
@@ -173,10 +176,15 @@ untar_tarball <- function(temp_file, dest_folder, own = FALSE) {
     Sys.getenv("TAR")
   }
   untar_with_fallback(tarfile = temp_file, exdir = tmp_dir_, tar = whichtar)
-  # utils::untar(tarfile = temp_file, exdir = tmp_dir_)
   # using error catching version of untar which defaults to internal R tar if system tar handle "xz" files
 
   unzip_file <- list.dirs(tmp_dir_, recursive = FALSE, full.names = FALSE)
+  if (length(unzip_file) != 1) {
+    stop(sprintf(
+      "Error! Expected one top-level folder in '%s', found %d: %s",
+      temp_file, length(unzip_file), paste(unzip_file, collapse = ", ")
+    ))
+  }
 
   if (isTRUE(own)) {
     source_file <- file.path(tmp_dir_, unzip_file)
@@ -184,20 +192,23 @@ untar_tarball <- function(temp_file, dest_folder, own = FALSE) {
     source_file <- file.path(tmp_dir_, unzip_file, "include", "CGAL")
   }
 
-  # message("  Moving CGAL folder to its final location\n")
-  # Move good file into final position
-  # if (!file.exists(target_file)) dir.create(target_file)
-  if (length(source_file) == 0 || !file.exists(source_file)) {
+  if (!dir.exists(source_file)) {
     stop(sprintf(
-      "Error! The headerfiles were not decompressed properly! unzip file = '%s', temp file = '%s'",
+      "Error! The headerfiles were not decompressed properly! tar file = '%s', looked for '%s'",
       temp_file,
-      tmp_dir_
+      source_file
     ))
   }
-  file.rename(source_file, target_file)
 
-  # Delete temp files
-  unlink(tmp_dir_, recursive = TRUE)
+  # Move good file into final position, replacing any stale copy
+  if (file.exists(target_file)) {
+    unlink(target_file, recursive = TRUE)
+  }
+  if (!file.rename(source_file, target_file)) {
+    stop(sprintf("Error! Could not move '%s' to '%s'.", source_file, target_file))
+  }
+
+  # Delete the downloaded archive (the bundled one is kept)
   if (isFALSE(own)) {
     unlink(temp_file, recursive = TRUE)
   }

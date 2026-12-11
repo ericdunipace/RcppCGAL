@@ -20,11 +20,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Eric Dunipace \email{edunipace@mail.harvard.edu} (\href{https://orcid.org/0000-0001-8909-213X}{ORCID})
+\strong{Maintainer}: Eric Dunipace \email{edunipace@post.harvard.edu} (\href{https://orcid.org/0000-0001-8909-213X}{ORCID})
 
 Authors:
 \itemize{
-  \item Eric Dunipace \email{edunipace@mail.harvard.edu} (\href{https://orcid.org/0000-0001-8909-213X}{ORCID})
+  \item Eric Dunipace \email{edunipace@post.harvard.edu} (\href{https://orcid.org/0000-0001-8909-213X}{ORCID})
 }
 
 Other contributors:
@@ -32,6 +32,8 @@ Other contributors:
   \item Tyler Morgan-Wall \email{tylermw@gmail.com} [contributor]
   \item Michael Chirico [contributor]
   \item The CGAL Project [copyright holder]
+  \item Barrett Adair (Bundled Boost.CallableTraits headers) [copyright holder]
+  \item T. Zachary Laine (Bundled Boost.STLInterfaces headers) [copyright holder]
 }
 
 }

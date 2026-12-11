@@ -1,13 +1,13 @@
 Package: RcppCGAL
 Type: Package
 Title: 'Rcpp' Integration for 'CGAL' 
-Version: 6.2.1.1.9000
-Date: 2026-10-08
+Version: 6.2.1.2
+Date: 2026-12-10
 Authors@R: 
     c(
     person(given = "Eric", family = "Dunipace", 
         role = c("aut", "cre"),
-        email = "edunipace@mail.harvard.edu",
+        email = "edunipace@post.harvard.edu",
         comment = c(ORCID = "0000-0001-8909-213X")),
     person(given = "Tyler", "Morgan-Wall", 
         role = c("ctb"),

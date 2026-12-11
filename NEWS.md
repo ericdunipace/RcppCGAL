@@ -1,7 +1,7 @@
 # Package RcppCGAL
 
 ## Changes in 6.2.1.2
-* Bundled the header-only Boost libraries `callable_traits` and `stl_interfaces` (from Boost 1.90.0, matching BH) under `inst/include/boost`. Some CGAL headers include them but BH does not ship them, so downstream packages using Mesh_3, Poisson surface reconstruction, Delaunay remeshing or constrained triangulations failed to build without a system Boost (e.g., on the CRAN check machine using musl). `LinkingTo: RcppCGAL, BH` is now enough.
+* Bundled Boost's `callable_traits` and `stl_interfaces` headers (1.90.0) since `BH` doesn't ship them, fixing downstream build failures when no system Boost is installed (e.g., on CRAN's musl check machine).
 
 ## Changes in 6.2.1.1
 * Updated stale vignette html files.
