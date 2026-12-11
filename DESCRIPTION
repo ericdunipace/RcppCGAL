@@ -14,7 +14,11 @@ Authors@R:
         email = "tylermw@gmail.com"),
     person(given = "Michael", family = "Chirico",
         role = c("ctb")),
-    person("The CGAL Project", role = "cph")
+    person("The CGAL Project", role = "cph"),
+    person("Barrett", "Adair", role = "cph",
+        comment = "Bundled Boost.CallableTraits headers"),
+    person("T. Zachary", "Laine", role = "cph",
+        comment = "Bundled Boost.STLInterfaces headers")
     )
 Description: Creates a header only package to link to the 'CGAL' 
   (Computational Geometry Algorithms Library)
@@ -24,8 +28,10 @@ Description: Creates a header only package to link to the 'CGAL'
   see the 'CGAL' documentation at <https://www.cgal.org>. Currently
   downloads version 6.2.1 of the 'CGAL' header files.
 License: GPL-3
+Copyright: See the file inst/COPYRIGHTS.
 Imports: Rcpp, utils, lifecycle
 Suggests: 
+    BH,
     knitr,
     rmarkdown,
     spelling,
